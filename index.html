@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Años bisiestos (2000 - 2100)</title>
+</head>
+<body>
+  <h1>Años bisiestos del <span id="inicio">2000</span> al <span id="fin">2100</span></h1>
+  <p><strong>Total encontrados:</strong> <span id="total">0</span></p>
+  <ul id="anios"></ul>
+
+  <script>
+    const inicio = 2000;
+    const fin = 2100;
+    const bisiestos = [];
+
+    for (let anio = inicio; anio <= fin; anio++) {
+      if ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) {
+        bisiestos.push(anio);
+      }
+    }
+
+    document.querySelector("#inicio").textContent = inicio;
+    document.querySelector("#fin").textContent = fin;
+    document.querySelector("#total").textContent = bisiestos.length;
+
+    const lista = document.querySelector("#anios");
+    const fragmento = document.createDocumentFragment();
+
+    bisiestos.forEach((anio) => {
+      const elemento = document.createElement("li");
+      elemento.textContent = anio;
+      fragmento.appendChild(elemento);
+    });
+
+    lista.appendChild(fragmento);
+  </script>
+</body>
+</html>
